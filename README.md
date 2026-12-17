@@ -72,6 +72,12 @@ To repair only the tools, run `specular setup --tools-only`. This does not confi
 If setup returns status `3`, check the [agent configuration](docs/Usage.md#upgrades-and-repairs).
 See [installation and upgrades](docs/Usage.md#install) for pip, uv, and editable installs.
 
+> **Optional: IronTLA backend**: To run model checking and trace validation with [IronTLA](https://github.com/miolini/irontla) instead of Java TLC (default remains `tlc`), install any release (`latest` by default, or pin `IRONTLA_VERSION=v1.0.7`) with SHA-256 verification and enable it via `SPECULAR_TLC_BACKEND`:
+> ```bash
+> IRONTLA_VERSION=latest ./scripts/tlc/install_irontla.sh   # installs into lib/irontla
+> export SPECULAR_TLC_BACKEND=irontla                       # optional: SPECULAR_IRONTLA_GPU=auto|on|off, SPECULAR_IRONTLA_BIN=/path/to/irontla
+> ```
+
 <details>
 <summary>Manual Setup</summary>
 
